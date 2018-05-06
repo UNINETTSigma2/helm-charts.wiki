@@ -71,7 +71,7 @@ custom amount of resources, as well as specifiying which host the
 application will be using.
 
 The following `values.yaml` file contains values that does this
-```
+```yaml
 ingress:
   host: "local-chart.example.com"
 resources:
