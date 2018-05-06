@@ -111,7 +111,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: {{ include "oidcconfig" . | sha256sum }}
+        checksum/config: {{ include "oidcconfig" . | sha256sum }} # To ensure that the deployment is restarted if the oidcconfig changes
       labels:
         app: {{ template "fullname" . }} # This is to make the application easier to select later
     spec:
