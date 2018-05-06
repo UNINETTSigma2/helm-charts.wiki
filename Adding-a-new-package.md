@@ -1,5 +1,5 @@
 ### Before reading this, you should know ...
-- ... what a [Docker](https://docs.docker.com/get-started/) is
+- ... what [Docker](https://docs.docker.com/get-started/) is
 - ... what [Kubernetes objects](https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/) (such as Deployments and Ingresses) are
 - ... the basic structure of [Kubernetes YAML](https://www.mirantis.com/blog/introduction-to-yaml-creating-a-kubernetes-deployment/) files
 
