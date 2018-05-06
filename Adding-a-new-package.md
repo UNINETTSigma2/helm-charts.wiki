@@ -1,6 +1,6 @@
 ### Before reading this, you should know ...
 - ... what a Docker image is
-- ... what Kubernetes resources (such as Deployments and Ingresses) are
+- ... what [Kubernetes objects](https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/) (such as Deployments and Ingresses) are
 - ... the basic structure of YAML files
 
 
@@ -12,7 +12,7 @@ interact with other applications (ex. if the application should be available
 to the outside world, which ports it should use etc.).
 
 Technically packages uses an extension of the Helm /chart/ (link) packaging format,
-which provides a generic way of describing Kubernetes resources.
+which provides a generic way of describing Kubernetes objects.
 
 ### Creating a new package
 The different elements of a package is best shown through an example. The
@@ -85,13 +85,13 @@ resources:
 So, if specifies that the host should be `foo.bar.interwebz.cat` when installing the application,
 the value of `ingress.host: "local-chart.example.com"` will be replaced with the user input.
 
-when later creating the Kubernetes resource templates,
+when later creating the Kubernetes object templates,
 these values can be referenced like this `{{ .Values.ingress.host }}`.
 
-##### Creating Kubernetes resources (`templates/`)
+##### Creating Kubernetes objects (`templates/`)
 As we want make it possible for the user to specify how certain aspects of a
 application should be created, we need generic /templates/ that can be used to
-create Kubernetes resources. These templates are stored in the `templates/` directory.
+create Kubernetes objects. These templates are stored in the `templates/` directory.
 
 Our Jupyter notebook will consist of the following components:
 1. A proxy which provides Dataporten authentication
@@ -99,7 +99,7 @@ Our Jupyter notebook will consist of the following components:
 3. A webserver which exposes the application to the outside world
 
 We will begin by creating a Dataporten proxy. In order to make the application easy
-to manage and scale, we will use a Kubernetes Deployment resource as shown below.
+to manage and scale, we will use a Kubernetes Deployment object as shown below.
 
 ```yaml
 apiVersion: extensions/v1beta1
