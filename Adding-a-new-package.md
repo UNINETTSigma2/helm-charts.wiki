@@ -24,11 +24,11 @@ Usually packages have the structure seen below
 ```
 jupyter/
     Chart.yaml              # metadata describing the package/chart
-	README.md               # (Optional) providees general information about the chart
-	resources.yaml          # (Optional) describes which third-party resources this package supports
-	values.yaml             # default configuration values
-	templates/              # (will be described below)
-	templates/_helpers.tpl
+    README.md               # (Optional) providees general information about the chart
+    resources.yaml          # (Optional) describes which third-party resources this package supports
+    values.yaml             # default configuration values
+    templates/              # (will be described below)
+    templates/_helpers.tpl
 ```
 If you are following this example from home, you are should create a similar file tree now.
 
