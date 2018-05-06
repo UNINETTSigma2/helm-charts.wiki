@@ -58,7 +58,10 @@ The `README.md` for our Jupyter notebook may look like the following file:
 ```
 # Jupyter notebook
 
-[Jupyter Notebook](http://jupyter.org/) is an open-source web application that allows you to create and share documents that contain live code, equations, visualizations and narrative text. Uses include: data cleaning and transformation, numerical simulation, statistical modeling, data visualization, machine learning, and much more.
+[Jupyter Notebook](http://jupyter.org/) is an open-source web application that
+allows you to create and share documents that contain live code, equations,
+visualizations and narrative text. Uses include: data cleaning and transformation,
+numerical simulation, statistical modeling, data visualization, machine learning, and much more.
 ```
 
 ##### Handling user input
