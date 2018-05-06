@@ -49,7 +49,7 @@ home: https://package.com          # package homepage
 icon: https://package.com/pic.png  # package icon
 ```
 
-##### `README.md`
+##### User-friendly package information (`README.md`)
 In order to make the package more user-friendly, a `README.md` is
 recommended. This file provides general information about the package, such
 as what application the package creates and how to use it.
