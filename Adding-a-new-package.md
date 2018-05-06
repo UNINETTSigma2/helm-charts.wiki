@@ -1,7 +1,7 @@
-## Before reading this, you should
-- ... know what a Docker image is
-- ... know what Kubernetes resources (such as Deployments, Ingresses and NetworkPolicies) are
-- ... know the basic structure of YAML files
+### Before reading this, you should know ...
+- ... what a Docker image is
+- ... what Kubernetes resources (such as Deployments and Ingresses) are
+- ... the basic structure of YAML files
 
 
 ## What is a package?
