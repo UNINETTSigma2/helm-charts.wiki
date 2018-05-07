@@ -32,7 +32,7 @@ jupyter/
 ```
 If you are following this example from home, you are should create a similar file tree now.
 
-##### Defining package metadata (`Chart.yaml`)
+#### Defining package metadata (`Chart.yaml`)
 Some metadata is required for a package to function correctly.
 A file called `Chart.yaml` is used to store this metadata. The`Chart.yaml`
 that will be used in the Jupyter package is shown below.
@@ -51,7 +51,7 @@ home: https://package.com          # package homepage
 icon: https://package.com/pic.png  # package icon
 ```
 
-##### User-friendly package information (`README.md`)
+#### User-friendly package information (`README.md`)
 In order to make the package more user-friendly, a `README.md` is
 recommended. This file provides general information about the package, such
 as what application the package creates and how to use it.
@@ -66,7 +66,7 @@ visualizations and narrative text. Uses include: data cleaning and transformatio
 numerical simulation, statistical modeling, data visualization, machine learning, and much more.
 ```
 
-##### Handling user input
+#### Handling user input
 We want the user to be able to specify certain parts of the application
 configuration. A package contains a `values.yaml` file that contains default
 values that can be overridden by the user.
@@ -95,7 +95,7 @@ the value of `ingress.host: "local-chart.example.com"` will be replaced with the
 when later creating the Kubernetes object templates,
 these values can be referenced like this `{{ .Values.ingress.host }}`.
 
-##### Creating Kubernetes objects (`templates/`)
+#### Creating Kubernetes objects (`templates/`)
 As we want make it possible for the user to specify how certain aspects of a
 application should be created, we need generic /templates/ that can be used to
 create Kubernetes objects. These templates are stored in the `templates/` directory.
@@ -113,7 +113,7 @@ data:
   psst: {{ .Values.very_secret | b64enc }} # <-- this uses the Go templating engine to insert some secret data
 ```
 
-##### A quick detour to user defined functions (`templates/_helpers.tpl`)
+#### A quick detour to user defined functions (`templates/_helpers.tpl`)
 In order to make the package easier to maintain, it is useful to define functions or commonly used variables.
 
 Below the `_helpers.tpl` file we will use for the Jupyter notebook is shown.
@@ -171,16 +171,16 @@ spec:
 ```
 
 
-##### Specifying supported third-party resources (`resources.yaml`)
+#### Specifying supported third-party resources (`resources.yaml`)
 To make it easier for third-parties to provide custom resources, it is possible
 to specify which third-party resources a package supports. A third-party
 plugin can for instance be used to get information from a API and then insert
 the value into the templates.
 
-#### Testing
+### Testing
 
-#### Debugging
-##### Checking packages for errors
+### Debugging
+#### Checking packages for errors
 In order to see whether the packages is valid, you can use
 ```helm lint --strict <chart directory>``` 
 which will notify you of any errors.
@@ -188,7 +188,7 @@ which will notify you of any errors.
 This repository (that is, [uninett/helm-charts](https://github.com/UNINETT/helm-charts)) also contains a script called `lint-chart.sh` which uses [kubeval](https://github.com/garethr/kubeval) and [kubetest](https://github.com/garethr/kubetest) to determine whether the package is valid. This script can be run in the following way:
 ```./lint-chart.sh <chart directory>```.
 
-##### Viewing generated Kubernetes objects
+#### Viewing generated Kubernetes objects
 In order to see what the Kubernetes objects will look like after having been passed through the template engine, you can use
 ```
 helm template <chart directory>
@@ -196,5 +196,5 @@ helm template <chart directory>
 which will output all the generated files to stdout.
 
 
-#### Submitting a package
+### Submitting a package
 In order to submit your package, create a new pull request which adds the package. Ensure that the chart is valid before doing so.
