@@ -110,8 +110,23 @@ metadata:
   name: secret
 type: Opaque
 data:
-  psst: {{ .Values.very_secret | b64enc }} # <-- this uses the Go templating engine to insert some secret data
+  psst: {{ .Values.very_secret | quote }} # <-- this uses the Go templating engine to insert some secret data
 ```
+Given the preceeding `values.yaml` file
+```yaml
+very_secret: "Pink is pretty cool"
+```
+the Kubernetes secret above will be rendered as
+```
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret
+type: Opaque
+data:
+  psst: "Pink is pretty cool"
+``` 
 
 #### A quick detour to user defined functions (`templates/_helpers.tpl`)
 In order to make the package easier to maintain, it is useful to define functions or commonly used variables.
@@ -136,14 +151,14 @@ To use this variable, the following syntax is used `{{ template "fullname" . }}`
 Knowing that we can use functions and variables from `templates/_helpers.tpl`, we can continue creating our regular templates.
 Our Jupyter notebook will consist of the following components:
 1. The Jupyter notebook
-2. A webserver which exposes the application to the outside world
+2. An ingress which exposes the application to the outside world
 3. A proxy which provides Dataporten authentication
 
 We will begin by creating the Jupyter notebook. In order to make the application easy
 to manage and scale, we will use a Kubernetes Deployment object as shown below.
 
 ```yaml
-# Filename: templates/deployment.yaml
+# filename: templates/deployment.yaml
 
 apiVersion: extensions/v1beta1
 kind: Deployment
@@ -161,15 +176,88 @@ spec:
       containers:
       - name: jupyter
         image: {{ .Values.dockerImage }}
-        env:
-          - name: SPARK_MASTER_SERVICE
-            value: {{ .Values.env.sparkMasterUrl }}
         resources:
 {{ toYaml .Values.resources | indent 10 }}
         ports:
         - containerPort: 8888
 ```
+this file creates a Kubernetes deployment using an image provided by the user (through the dockerImage value in `values.yaml`) and exposes it on port 8888.
 
+Next, we want to create a service which exposes the deployment to the cluster
+```yaml
+# filename: templates/service.yaml
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ template "fullname" . }}
+  labels:
+    chart: "{{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}"
+spec:
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+    name: {{ template "fullname" . }}-service
+  selector:
+    app: {{ template "fullname" . }}
+```
+
+then, we want to expose the service to the outside world using an ingress
+```yaml
+# filename: templates/ingress.yaml
+
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: {{ template "fullname" . }}
+  labels:
+    app: {{ template "fullname" . }}
+    chart: "{{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}"
+    release: "{{ .Release.Name }}"
+    heritage: "{{ .Release.Service }}"
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    kubernetes.io/tls-acme-staging: "true"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+spec:
+  tls:
+    - secretName: {{ template "fullname" . }}-tls
+      hosts:
+         - {{ .Values.ingress.host }}
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths:
+          - path: /
+            backend:
+              serviceName: {{ template "fullname" . }}
+              servicePort: 80
+
+```
+As the application by default is isolated from all the others in the clusters, we need to create a NetworkPolicy allowing traffic between the notebook and the ingress.
+```yaml
+# filename: templates/networkpolicy.yaml
+
+apiVersion: extensions/v1beta1
+kind: NetworkPolicy
+metadata:
+  name: {{ template "fullname" . }}
+spec:
+  podSelector:
+    matchLabels:
+      app: {{ template "fullname" . }}
+  ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            name: kube-ingress
+      ports:
+        - protocol: TCP
+          port: 8080
+
+```
 
 #### Specifying supported third-party resources (`resources.yaml`)
 To make it easier for third-parties to provide custom resources, it is possible
