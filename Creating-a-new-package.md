@@ -11,7 +11,7 @@ should be created (for instance which webserver to use) and how it is allowed to
 interact with other applications (ex. if the application should be available
 to the outside world, which ports it should use etc.).
 
-Technically packages uses an extension of the Helm /chart/ (link) packaging format,
+Technically packages uses an extension of the [Helm chart](https://github.com/kubernetes/helm/blob/master/docs/charts.md) packaging format,
 which provides a generic way of describing Kubernetes objects.
 
 ### Creating a new package
