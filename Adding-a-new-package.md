@@ -99,7 +99,7 @@ create Kubernetes objects. These templates are stored in the `templates/` direct
 
 Templates are written in [Go template syntax](https://golang.org/pkg/text/template/) with some additional functions added by Helm. See [the Helm template guide](https://github.com/kubernetes/helm/blob/master/docs/chart_template_guide/functions_and_pipelines.md) for more information.
 
-###### A quick detour to user defined functions (`templates/_helpers.tpl`)
+##### A quick detour to user defined functions (`templates/_helpers.tpl`)
 In order to make the package easier to maintain, it is useful to define functions or commonly used variables.
 
 Below the `_helpers.tpl` file we will use for the Jupyter notebook is shown.
