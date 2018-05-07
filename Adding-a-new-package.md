@@ -38,6 +38,8 @@ A file called `Chart.yaml` is used to store this metadata. The`Chart.yaml`
 that will be used in the Jupyter package is shown below.
 
 ```yaml
+# filename: Chart.yaml
+
 apiVersion: v1                     # chart API version, always "v1"
 name: jupyter                      # package name
 description: Jupyter               # a short sentence describing the package.
@@ -75,6 +77,8 @@ application will be using.
 
 The following `values.yaml` file contains values that does this
 ```yaml
+# filename: values.yaml
+
 ingress:
   host: "local-chart.example.com"
 resources:
@@ -114,6 +118,8 @@ In order to make the package easier to maintain, it is useful to define function
 
 Below the `_helpers.tpl` file we will use for the Jupyter notebook is shown.
 ```
+# filename: templates/_helpers.tpl
+
 {{/*
 Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes
@@ -162,7 +168,6 @@ spec:
 {{ toYaml .Values.resources | indent 10 }}
         ports:
         - containerPort: 8888
-
 ```
 
 
@@ -173,7 +178,18 @@ plugin can for instance be used to get information from a API and then insert
 the value into the templates.
 
 #### Testing
+
 #### Debugging
+##### Checking packages for errors
+In order to see whether the packages is valid, you can use
+`helm lint --strict <chart directory>` which will notify you of any errors.
+
+This repository (that is, [uninett/helm-charts](https://github.com/UNINETT/helm-charts)) also contains a script called `lint-chart.sh` which uses [kubeval](https://github.com/garethr/kubeval) and [kubetest](https://github.com/garethr/kubetest) to determine whether the package is valid. This script can be run in the following way:
+`./lint-chart.sh <chart directory>`.
+
+##### Viewing generated Kubernetes objects
+In order to see what the Kubernetes objects will look like after having been passed through the template engine, you can use `helm template <chart directory>` which will output all the generated files to stdout.
+
 ### Example
 
 #### Submitting a package
