@@ -182,7 +182,8 @@ spec:
 ```
 this file creates a Kubernetes deployment using an image provided by the user (through the dockerImage value in `values.yaml`) and exposes it on port 8888.
 
-Next, we want to create a service which exposes the deployment to the cluster
+Next, we want to create the ingress exposing the application to the outside world.
+To do so, we first need a service which exposes the deployment to the cluster
 ```yaml
 # filename: templates/service.yaml
 
@@ -202,7 +203,7 @@ spec:
     app: {{ template "fullname" . }}
 ```
 
-then, we want to expose the service to the outside world using an ingress
+then, we can create the ingress as follows
 ```yaml
 # filename: templates/ingress.yaml
 
@@ -235,7 +236,7 @@ spec:
               servicePort: 80
 
 ```
-As the application by default is isolated from all the others in the clusters, we need to create a NetworkPolicy allowing traffic between the notebook and the ingress.
+As the application by default is isolated from all the others in the clusters, we now need to create a NetworkPolicy allowing traffic between the notebook and the ingress.
 ```yaml
 # filename: templates/networkpolicy.yaml
 
