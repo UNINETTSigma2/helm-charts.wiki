@@ -127,6 +127,8 @@ data:
   psst: "Pink is pretty cool"
 ``` 
 
+***
+
 #### A quick detour to user defined functions (`templates/_helpers.tpl`)
 In order to make the package easier to maintain, it is useful to define functions or commonly used variables.
 
@@ -146,6 +148,9 @@ name fields are limited to this (by the DNS naming spec).
 ```
 The template above defines a variable called `fullname` which ensures that the application name is valid in Kubernetes. Another variable called "oidcconfig" is also defined, which contains the JSON config required to use a component we will create soon.
 To use this variable, the following syntax is used `{{ template "fullname" . }}`.
+
+***
+
 
 Knowing that we can use functions and variables from `templates/_helpers.tpl`, we can continue creating our regular templates.
 Our Jupyter notebook will consist of the following components:
