@@ -86,7 +86,7 @@ resources:
     memory: 1Gi
 ```
 So, if specifies that the host should be `foo.bar.interwebz.cat` when installing the application,
-the value of `ingress.host: "local-chart.example.com"` will be replaced with the user input.
+the value of `ingress.host: "local-chart.example.com"` will be replaced with the user input. So, all the values in this file is optional, and a user does not specify a value, the value present in `values.yaml` will be used as defaults.
 
 when later creating the Kubernetes object templates,
 these values can be referenced like this `{{ .Values.ingress.host }}`.
