@@ -116,7 +116,8 @@ Below the `_helpers.tpl` file we will use for the Jupyter notebook is shown.
 ```
 {{/*
 Create a default fully qualified app name.
-We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
+We truncate at 63 chars because some Kubernetes
+name fields are limited to this (by the DNS naming spec).
 */}}
 {{- define "fullname" -}}
 {{- $name := default .Chart.Name -}}
@@ -128,14 +129,16 @@ To use this variable, the following syntax is used `{{ template "fullname" . }}`
 
 Knowing that we can use functions and variables from `templates/_helpers.tpl`, we can continue creating our regular templates.
 Our Jupyter notebook will consist of the following components:
-1. A proxy which provides Dataporten authentication
-2. The Jupyter notebook
-3. A webserver which exposes the application to the outside world
+1. The Jupyter notebook
+2. A webserver which exposes the application to the outside world
+3. A proxy which provides Dataporten authentication
 
-We will begin by creating a Dataporten proxy. In order to make the application easy
+We will begin by creating the Jupyter notebook. In order to make the application easy
 to manage and scale, we will use a Kubernetes Deployment object as shown below.
 
 ```yaml
+# Filename: templates/deployment.yaml
+
 apiVersion: extensions/v1beta1
 kind: Deployment
 metadata:
