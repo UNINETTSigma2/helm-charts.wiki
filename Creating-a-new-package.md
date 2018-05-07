@@ -133,7 +133,7 @@ data:
 In order to make the package easier to maintain, it is useful to define functions or commonly used variables.
 
 Below the `_helpers.tpl` file we will use for the Jupyter notebook is shown.
-```
+```mustache
 {{/* filename: templates/_helpers.tpl */}}
 
 {{/*
