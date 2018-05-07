@@ -92,12 +92,22 @@ when later creating the Kubernetes object templates,
 these values can be referenced like this `{{ .Values.ingress.host }}`.
 
 ##### Creating Kubernetes objects (`templates/`)
-
 As we want make it possible for the user to specify how certain aspects of a
 application should be created, we need generic /templates/ that can be used to
 create Kubernetes objects. These templates are stored in the `templates/` directory.
 
 Templates are written in [Go template syntax](https://golang.org/pkg/text/template/) with some additional functions added by Helm. See [the Helm template guide](https://github.com/kubernetes/helm/blob/master/docs/chart_template_guide/functions_and_pipelines.md) for more information.
+
+A template is mostly just a definition of a Kubernetes object, but with the ability to insert variables into parts of the template. Below an example of a template is shown
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret
+type: Opaque
+data:
+  psst: {{ .Values.very_secret | b64enc }} # <-- this uses the Go templating engine to insert some secret data
+```
 
 ##### A quick detour to user defined functions (`templates/_helpers.tpl`)
 In order to make the package easier to maintain, it is useful to define functions or commonly used variables.
@@ -113,7 +123,7 @@ We truncate at 63 chars because some Kubernetes name fields are limited to this 
 {{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 ```
-This define a variable called `fullname` which ensures that the application name is valid in Kubernetes.
+The template above defines a variable called `fullname` which ensures that the application name is valid in Kubernetes.
 To use this variable, the following syntax is used `{{ template "fullname" . }}`.
 
 Knowing that we can use functions and variables from `templates/_helpers.tpl`, we can continue creating our regular templates.
