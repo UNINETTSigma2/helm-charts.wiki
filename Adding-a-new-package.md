@@ -186,47 +186,27 @@ to manage and scale, we will use a Kubernetes Deployment object as shown below.
 apiVersion: extensions/v1beta1
 kind: Deployment
 metadata:
-  name: {{ template "fullname" . }} # This is replaced with the uniquely generated application name
+  name: {{ template "fullname" . }}
+  labels:
+    chart: "{{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}"
 spec:
   replicas: 1
   template:
     metadata:
-      annotations:
-        checksum/config: {{ include "oidcconfig" . | sha256sum }} # To ensure that the deployment is restarted if the oidcconfig changes
       labels:
-        app: {{ template "fullname" . }} # This is to make the application easier to select later
+        app: {{ template "fullname" . }}
     spec:
-      volumes:
-        - name: oidcconfig
-          secret:
-            secretName: {{ template "fullname" . }}
       containers:
-      - name: auth-proxy
-        image: quay.io/uninett/goidc-proxy:v1.1.2
-        imagePullPolicy: Always
+      - name: jupyter
+        image: {{ .Values.dockerImage }}
         env:
-          - name: DATAPORTEN_CLIENTID
-            valueFrom:
-              secretKeyRef:
-                name: {{ template "fullname" . }}
-                key: dataporten_client_id
-          - name: DATAPORTEN_CLIENTSECRET
-            valueFrom:
-              secretKeyRef:
-                name: {{ template "fullname" . }}
-                key: dataporten_client_secret
+          - name: SPARK_MASTER_SERVICE
+            value: {{ .Values.env.sparkMasterUrl }}
+        resources:
+{{ toYaml .Values.resources | indent 10 }}
         ports:
-          - containerPort: 8080
-        livenessProbe:
-          httpGet:
-            path: /healthz
-            port: 8080
-          initialDelaySeconds: 30
-          timeoutSeconds: 30
-        volumeMounts:
-          - name: oidcconfig
-            mountPath: /conf
-        workingDir: /conf
+        - containerPort: 8888
+
 ```
 
 
