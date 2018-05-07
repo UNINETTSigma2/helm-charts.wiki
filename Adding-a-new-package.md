@@ -97,8 +97,10 @@ As we want make it possible for the user to specify how certain aspects of a
 application should be created, we need generic /templates/ that can be used to
 create Kubernetes objects. These templates are stored in the `templates/` directory.
 
+Templates are written in [Go template syntax](https://golang.org/pkg/text/template/) with some additional functions added by Helm. See [the Helm template guide](https://github.com/kubernetes/helm/blob/master/docs/chart_template_guide/functions_and_pipelines.md) for more information.
+
 ###### A quick detour to user defined functions (`templates/_helpers.tpl`)
-In order to make the package easier to maintain, it is useful to define function for commonly used variables.
+In order to make the package easier to maintain, it is useful to define functions or commonly used variables.
 
 Below the `_helpers.tpl` file we will use for the Jupyter notebook is shown.
 ```
@@ -110,9 +112,11 @@ We truncate at 63 chars because some Kubernetes name fields are limited to this 
 {{- $name := default .Chart.Name -}}
 {{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
-``` 
+```
+This define a variable called `fullname` which ensures that the application name is valid in Kubernetes.
+To use this variable, the following syntax is used `{{ template "fullname" . }}`.
 
-
+Knowing that we can use functions and variables from `templates/_helpers.tpl`, we can continue creating our regular templates.
 Our Jupyter notebook will consist of the following components:
 1. A proxy which provides Dataporten authentication
 2. The Jupyter notebook
