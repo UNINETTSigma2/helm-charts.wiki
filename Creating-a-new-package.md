@@ -117,7 +117,6 @@ Given the preceeding `values.yaml` file
 very_secret: "Pink is pretty cool"
 ```
 the Kubernetes secret above will be rendered as
-```
 ```yaml
 apiVersion: v1
 kind: Secret
