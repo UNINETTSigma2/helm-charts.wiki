@@ -182,14 +182,19 @@ the value into the templates.
 #### Debugging
 ##### Checking packages for errors
 In order to see whether the packages is valid, you can use
-`helm lint --strict <chart directory>` which will notify you of any errors.
+```helm lint --strict <chart directory>``` 
+which will notify you of any errors.
 
 This repository (that is, [uninett/helm-charts](https://github.com/UNINETT/helm-charts)) also contains a script called `lint-chart.sh` which uses [kubeval](https://github.com/garethr/kubeval) and [kubetest](https://github.com/garethr/kubetest) to determine whether the package is valid. This script can be run in the following way:
-`./lint-chart.sh <chart directory>`.
+```./lint-chart.sh <chart directory>```.
 
 ##### Viewing generated Kubernetes objects
-In order to see what the Kubernetes objects will look like after having been passed through the template engine, you can use `helm template <chart directory>` which will output all the generated files to stdout.
+In order to see what the Kubernetes objects will look like after having been passed through the template engine, you can use
+```
+helm template <chart directory>
+```
+which will output all the generated files to stdout.
 
-### Example
 
 #### Submitting a package
+In order to submit your package, create a new pull request which adds the package. Ensure that the chart is valid before doing so.
