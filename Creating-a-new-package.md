@@ -275,7 +275,9 @@ the value into the templates.
 ### Debugging
 #### Checking packages for errors
 In order to see whether the packages is valid, you can use
-```helm lint --strict <chart directory>``` 
+```
+helm lint --strict <chart directory>
+``` 
 which will notify you of any errors.
 
 This repository (that is, [uninett/helm-charts](https://github.com/UNINETT/helm-charts)) also contains a script called `lint-chart.sh` which uses [kubeval](https://github.com/garethr/kubeval) and [kubetest](https://github.com/garethr/kubetest) to determine whether the package is valid. This script can be run in the following way:
