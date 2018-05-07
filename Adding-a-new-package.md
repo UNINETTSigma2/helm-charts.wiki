@@ -118,7 +118,7 @@ In order to make the package easier to maintain, it is useful to define function
 
 Below the `_helpers.tpl` file we will use for the Jupyter notebook is shown.
 ```
-# filename: templates/_helpers.tpl
+{{/* filename: templates/_helpers.tpl */}}
 
 {{/*
 Create a default fully qualified app name.
