@@ -225,7 +225,7 @@ Right
 
 #### Order
 
-At Honestbee the preferred order is:
+At Uninett the preferred order is:
 
 ```mustache
     heritage: {{ .Release.Service | quote }}
