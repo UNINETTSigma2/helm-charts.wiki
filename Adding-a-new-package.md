@@ -66,7 +66,7 @@ visualizations and narrative text. Uses include: data cleaning and transformatio
 numerical simulation, statistical modeling, data visualization, machine learning, and much more.
 ```
 
-#### Handling user input
+#### Providing default user input (`values.yaml`)
 We want the user to be able to specify certain parts of the application
 configuration. A package contains a `values.yaml` file that contains default
 values that can be overridden by the user.
