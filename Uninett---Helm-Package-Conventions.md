@@ -1,7 +1,5 @@
 This is largely adapted from [Honestbee - Helm Chart Conventions](https://gist.github.com/so0k/f927a4b60003cedd101a0911757c605a)
 
-# Uninett - Helm Package Conventions
-
 Coding conventions for Helm Charts at Uninett. This document is subject to change based on the ongoing [Helm best practices discussion](https://github.com/kubernetes/charts/issues/44)
 
 **NOTE**: Official Best Practices have been updated - refer to [the official Helm Chart Best practices](https://github.com/kubernetes/helm/blob/master/docs/chart_best_practices/index.md)
