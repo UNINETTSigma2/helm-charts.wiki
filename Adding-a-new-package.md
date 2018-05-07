@@ -194,7 +194,3 @@ In order to see what the Kubernetes objects will look like after having been pas
 helm template <chart directory>
 ```
 which will output all the generated files to stdout.
-
-
-### Submitting a package
-In order to submit your package, create a new pull request which adds the package. Ensure that the chart is valid before doing so.
