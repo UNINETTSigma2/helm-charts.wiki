@@ -92,9 +92,26 @@ when later creating the Kubernetes object templates,
 these values can be referenced like this `{{ .Values.ingress.host }}`.
 
 ##### Creating Kubernetes objects (`templates/`)
+
 As we want make it possible for the user to specify how certain aspects of a
 application should be created, we need generic /templates/ that can be used to
 create Kubernetes objects. These templates are stored in the `templates/` directory.
+
+###### A quick detour to user defined functions (`templates/_helpers.tpl`)
+In order to make the package easier to maintain, it is useful to define function for commonly used variables.
+
+Below the `_helpers.tpl` file we will use for the Jupyter notebook is shown.
+```
+{{/*
+Create a default fully qualified app name.
+We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
+*/}}
+{{- define "fullname" -}}
+{{- $name := default .Chart.Name -}}
+{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+``` 
+
 
 Our Jupyter notebook will consist of the following components:
 1. A proxy which provides Dataporten authentication
