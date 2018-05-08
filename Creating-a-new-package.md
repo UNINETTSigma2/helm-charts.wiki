@@ -183,7 +183,7 @@ spec:
         resources:
 {{ toYaml .Values.resources | indent 10 }}
         ports:
-        - containerPort: 8888
+        - containerPort: 8080
 ```
 this file creates a Kubernetes deployment using an image provided by the user (through the dockerImage value in `values.yaml`) and exposes it on port 8888.
 
