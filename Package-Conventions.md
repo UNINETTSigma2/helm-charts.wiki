@@ -91,17 +91,13 @@ Following examples can be used as a guideline:
     ```yaml
     Ports:
       http: 5000
-      node: 30650
       web: 80
-      service: 80
     ```
 
     vs Flat:
     ```yaml
     httpPort: 5000
-    nodePort: 30650
     webPort: 80
-    servicePort: 80
     ```
 
     If every Port has a default, it is better to use the flat version. With the flat version you can completely omit the whole Ports map.
@@ -110,30 +106,20 @@ Following examples can be used as a guideline:
 
     Flat:
     ```yaml
-    masterReplicaCount: 1
     masterMemRequest: 1Gi
     masterMemLimit: 2Gi
-    masterImage: master
-    masterIsSchedulable: true
-    workerReplicaCount: 3
     workermemRequest: 1Gi
     workermemLimit: 1Gi
-    workerImage: worker
     ```
 
     vs Nested:
     ```yaml
     master:
-      replicaCount: 1
-      isSchedulable: true
       memRequest: 1Gi
       memLimit: 2Gi
-      image: master
     worker:
-      replicaCount: 3
       memRequest: 1Gi
       memLimit: 1Gi
-      image: worker
     ```
 
     Nested variables can improve readability and maintainability. In
@@ -194,10 +180,6 @@ kubectl get deploy,svc -l app=elasticsearch
 When the manifests deploy more than one resource, the `app` label should be defined to group all the components under one label. This enables querying a cluster to list all components deployed for a particular app, while ensuring services can be created to expose just a particular component where needed:
 
 For example, if in a GitLab deployment `gitlab-workhorse` and `sidekiq` are defined in different manifests, these manifests should both have the `app: gitlab` label grouping the components together.
-
-#### component (optional)
-
-Custom labels can be be defined to provide fine-grained filtering of pods in services and replication controllers. For example, a MariaDB pod can have a `component:` label to indicate if it’s a `master` or `slave` allowing the Services to correctly filter Pods.
 
 #### Split Release, App & Component in selectors
 
@@ -380,7 +362,7 @@ Note `AsSecrets` and `AsConfig` [utility functions](https://github.com/kubernete
 The README for each chart should document all parameters. A helpful one-liner to `grep` all `Values` from a chart templates directory:
 
 ```bash
-grep -Rohe '.Values.[a-zA-z0-9.]*' ./templates | cut -d. -f3- | sort -u
+grep -Rohe '.Values.[a-zA-Z0-9.]*' ./templates | cut -d. -f3- | sort -u
 ```
 
 (remove `-h` flag to show file where parameter is used)
