@@ -88,7 +88,7 @@ resources:
   limits:
     cpu: 300m
     memory: 1Gi
-dockerImage: quay.io/uninett/spark-notebook:20180409-79dd9dd
+dockerImage: quay.io/uninett/jupyterlab:20180501-6469a2f
 ```
 So, if specifies that the host should be `foo.bar.interwebz.cat` when installing the application,
 the value of `ingress.host: "local-chart.example.com"` will be replaced with the user input. So, all the values in this file is optional, and a user does not specify a value, the value present in `values.yaml` will be used as defaults.
@@ -184,7 +184,7 @@ spec:
         resources:
 {{ toYaml .Values.resources | indent 10 }}
         ports:
-        - containerPort: 8080
+        - containerPort: 8888
 ```
 this file creates a Kubernetes deployment using an image provided by the user (through the dockerImage value in `values.yaml`) and exposes it on port 8888.
 
@@ -201,8 +201,8 @@ metadata:
     chart: "{{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}"
 spec:
   ports:
-  - port: 80
-    targetPort: 8080
+  - port: 8888
+    targetPort: 8888
     protocol: TCP
     name: {{ template "fullname" . }}-service
   selector:
@@ -239,7 +239,7 @@ spec:
           - path: /
             backend:
               serviceName: {{ template "fullname" . }}
-              servicePort: 80
+              servicePort: 8888
 
 ```
 As the application by default is isolated from all the others in the clusters, we now need to create a NetworkPolicy allowing traffic between the notebook and the ingress.
@@ -261,7 +261,7 @@ spec:
             name: kube-ingress
       ports:
         - protocol: TCP
-          port: 8080
+          port: 8888
 
 ```
 
