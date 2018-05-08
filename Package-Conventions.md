@@ -362,7 +362,5 @@ Note `AsSecrets` and `AsConfig` [utility functions](https://github.com/kubernete
 The README for each chart should document all parameters. A helpful one-liner to `grep` all `Values` from a chart templates directory:
 
 ```bash
-grep -Rohe '.Values.[a-zA-Z0-9.]*' ./templates | cut -d. -f3- | sort -u
+grep -Roe '.Values.[a-zA-Z0-9.]*' ./templates | cut -d. -f3- | sort -u
 ```
-
-(remove `-h` flag to show file where parameter is used)
