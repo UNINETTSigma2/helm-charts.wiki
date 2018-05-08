@@ -88,6 +88,7 @@ resources:
   limits:
     cpu: 300m
     memory: 1Gi
+dockerImage: quay.io/uninett/spark-notebook:20180409-79dd9dd
 ```
 So, if specifies that the host should be `foo.bar.interwebz.cat` when installing the application,
 the value of `ingress.host: "local-chart.example.com"` will be replaced with the user input. So, all the values in this file is optional, and a user does not specify a value, the value present in `values.yaml` will be used as defaults.
