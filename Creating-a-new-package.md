@@ -264,6 +264,7 @@ spec:
           port: 8888
 
 ```
+these templates is sufficient to create a Jupyter notebook hosted at the value given to `ingress.host` in `values.yaml`.
 
 #### Specifying supported third-party resources (`resources.yaml`)
 To make it easier for third-parties to provide custom resources, it is possible
