@@ -4,9 +4,6 @@
 - ... what [Kubernetes objects](https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/) (such as Deployments and Ingresses) are
 - ... the basic structure of [Kubernetes YAML](https://www.mirantis.com/blog/introduction-to-yaml-creating-a-kubernetes-deployment/) files
 
-### TL;DR
-[github.com/paalka/helm-skel](https://github.com/paalka/helm-skel) provides a basic skeleton for creating new packages, and it should be possible to quickly create a new package by solving the TODO's in the previously referenced repository. It is also recommended to read some of the charts in [github.com/uninett/helm-charts](https://github.com/UNINETT/helm-charts/), as they show how the charts should be structured.
-
 ## What is a package?
 A package is a collection of files describing how to construct an
 application. These files describe how the different parts of the application
@@ -16,6 +13,9 @@ to the outside world, which ports it should use etc.).
 
 Technically packages uses an extension of the [Helm chart](https://github.com/kubernetes/helm/blob/master/docs/charts.md) packaging format,
 which provides a generic way of describing Kubernetes objects.
+
+### TL;DR
+[github.com/paalka/helm-skel](https://github.com/paalka/helm-skel) provides a basic skeleton for creating new packages, and it should be possible to quickly create a new package by solving the TODO's in the previously referenced repository. It is also recommended to read some of the charts in [github.com/uninett/helm-charts](https://github.com/UNINETT/helm-charts/), as they show how the charts should be structured.
 
 ### Creating a new package
 The different elements of a package is best shown through an example. The
@@ -289,6 +289,7 @@ plugin can for instance be used to get information from a API and then insert
 the value into the templates.
 
 ### Testing
+TODO: write how helm and tiller can be used to test a package.
 
 ### Debugging
 #### Checking packages for errors
