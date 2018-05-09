@@ -17,7 +17,7 @@ which provides a generic way of describing Kubernetes objects.
 ### TL;DR
 [github.com/paalka/helm-skel](https://github.com/paalka/helm-skel) provides a basic skeleton for creating new packages, and it should be possible to quickly create a new package by solving the TODO's in the previously referenced repository. It is also recommended to read some of the charts in [github.com/uninett/helm-charts](https://github.com/UNINETT/helm-charts/), as they show how the charts should be structured.
 
-### Creating a new package
+### Creating a new package from scratch
 The different elements of a package is best shown through an example. The
 following section will describe how to create a package capable of creating a
 Jupyter notebook.
