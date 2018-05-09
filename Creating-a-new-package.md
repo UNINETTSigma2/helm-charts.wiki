@@ -4,6 +4,9 @@
 - ... the basic structure of [Kubernetes YAML](https://www.mirantis.com/blog/introduction-to-yaml-creating-a-kubernetes-deployment/) files
 - ... what [Helm](https://helm.sh/) is
 
+### TL;DR
+[github.com/paalka/helm-skel](https://github.com/paalka/helm-skel) provides a basic skeleton for creating new packages, and it should be possible to quickly create a new package by solving the TODO's in the preivously referenced repository.
+
 ## What is a package?
 A package is a collection of files describing how to construct an
 application. These files describe how the different parts of the application
