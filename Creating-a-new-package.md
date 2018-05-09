@@ -163,7 +163,7 @@ We will begin by creating the Jupyter notebook. In order to make the application
 to manage and scale, we will use a Kubernetes Deployment object as shown below.
 
 ```yaml
-# filename: templates/deployment.yaml
+# filename: templates/jupyter-deploy.yaml
 
 apiVersion: extensions/v1beta1
 kind: Deployment
@@ -191,7 +191,7 @@ this file creates a Kubernetes deployment using an image provided by the user (t
 Next, we want to create the ingress exposing the application to the outside world.
 To do so, we first need a service which exposes the deployment to the cluster
 ```yaml
-# filename: templates/service.yaml
+# filename: templates/jupyter-svc.yaml
 
 apiVersion: v1
 kind: Service
@@ -211,7 +211,7 @@ spec:
 
 then, we can create the ingress as follows
 ```yaml
-# filename: templates/ingress.yaml
+# filename: templates/jupyter-ing.yaml
 
 apiVersion: extensions/v1beta1
 kind: Ingress
@@ -244,7 +244,7 @@ spec:
 ```
 As the application by default is isolated from all the others in the clusters, we now need to create a NetworkPolicy allowing traffic between the notebook and the ingress.
 ```yaml
-# filename: templates/networkpolicy.yaml
+# filename: templates/jupyter-network-policy.yaml
 
 apiVersion: extensions/v1beta1
 kind: NetworkPolicy
@@ -272,10 +272,10 @@ jupyter/
     values.yaml
     templates/
         _helpers.tpl
-        deployment.yaml
-        service.yaml
-        ingress.yaml
-        networkpolicy.yaml
+        jupyter-deploy.yaml
+        jupyter-svc.yaml
+        jupyter-ing.yaml
+        jupyter-network-policy.yaml
 ```
 these templates is sufficient to create a Jupyter notebook hosted at the value given to `ingress.host` in `values.yaml`. If you have Helm installed, you should now be able to install this package by running `helm install jupyter` (assuming that your current working directory is jupyter's parent directory).
 
