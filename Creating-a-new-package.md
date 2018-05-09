@@ -2,10 +2,10 @@
 - ... what [Docker](https://docs.docker.com/get-started/) is
 - ... what [Kubernetes objects](https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/) (such as Deployments and Ingresses) are
 - ... the basic structure of [Kubernetes YAML](https://www.mirantis.com/blog/introduction-to-yaml-creating-a-kubernetes-deployment/) files
-- ... what [Helm](https://helm.sh/) is
+- ... what [Helm](https://helm.sh/) 
 
 ### TL;DR
-[github.com/paalka/helm-skel](https://github.com/paalka/helm-skel) provides a basic skeleton for creating new packages, and it should be possible to quickly create a new package by solving the TODO's in the preivously referenced repository.
+[github.com/paalka/helm-skel](https://github.com/paalka/helm-skel) provides a basic skeleton for creating new packages, and it should be possible to quickly create a new package by solving the TODO's in the preivously referenced repository, as well as looking at the charts hosted at [github.com/uninett/helm-charts](https://github.com/UNINETT/helm-charts/).
 
 ## What is a package?
 A package is a collection of files describing how to construct an
