@@ -302,7 +302,8 @@ which will forward port 44134 of the pod with name <tiller-pod-name> to your loc
 
 When tiller is available, you can install a package by running
 ```
-HELM_HOST="<tiller-local-ip:tiller-local-port>" helm install <package name or directory> --namespace <installation namespace>
+HELM_HOST="<tiller-local-ip:tiller-local-port>" \
+helm install <package name or directory> --namespace <installation namespace>
 ```
 ex. 
 ```
