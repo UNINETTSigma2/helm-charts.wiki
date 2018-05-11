@@ -280,7 +280,7 @@ jupyter/
         jupyter-ing.yaml
         jupyter-network-policy.yaml
 ```
-these templates is sufficient to create a Jupyter notebook hosted at the value given to `ingress.host` in `values.yaml`. If you have Helm installed, you should now be able to install this package by running `helm install jupyter` (assuming that your current working directory is jupyter's parent directory).
+these templates is sufficient to create a Jupyter notebook hosted at the value given to `ingress.host` in `values.yaml`. If you have Helm installed, you should now be able to install this package by following the instructions in the [installing a package](#installing-a-package) section.
 
 #### Specifying supported third-party resources (`resources.yaml`)
 To make it easier for third-parties to provide custom resources, it is possible
