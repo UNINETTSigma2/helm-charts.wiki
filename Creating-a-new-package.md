@@ -475,7 +475,7 @@ name fields are limited to this (by the DNS naming spec).
     "scopes": "{{- join "," .Values.appstore_generated_data.dataporten.scopes -}}",
     "signkey": "{{ randAlphaNum 60 }}",
     "groups_endpoint": "https://groups-api.dataporten.no/groups/me/groups",
-    "authorized_principals": "{{- join "," .Values.appstore_generated_data.dataporten.authorized_groups -}}", 
+    "authorized_principals": "{{- join "," .Values.appstore_generated_data.dataporten.authorized_groups -}}"
   },
   "server": {
     "port": 8888,
