@@ -282,6 +282,8 @@ jupyter/
 ```
 these templates is sufficient to create a Jupyter notebook hosted at the value given to `ingress.host` in `values.yaml`. If you have Helm installed, you should now be able to install this package by following the instructions in the [installing a package](#installing-a-package) section.
 
+
+#### Limiting access to authorized users
 Currently our application does not require login, so the next step is to ensure that only authorized users are allowed to access the application. We will use [goidc-proxy](https://github.com/UNINETT/goidc-proxy) to ensure that only authenticated users are allowed to use the application.
 
 First, we will modify `templates/jupyter-deploy.yaml` so that the proxy runs in the same pod as jupyter.
