@@ -314,17 +314,6 @@ spec:
       - name: auth-proxy
         image: quay.io/uninett/goidc-proxy:v1.1.2
         imagePullPolicy: Always
-        env:
-          - name: DATAPORTEN_CLIENTID
-            valueFrom:
-              secretKeyRef:
-                name: {{ template "fullname" . }}
-                key: dataporten_client_id
-          - name: DATAPORTEN_CLIENTSECRET
-            valueFrom:
-              secretKeyRef:
-                name: {{ template "fullname" . }}
-                key: dataporten_client_secret
         ports:
           - containerPort: 8888
         livenessProbe:
