@@ -370,7 +370,7 @@ name fields are limited to this (by the DNS naming spec).
 {{- define "oidcconfig" -}}
 {
   "proxy": {
-    "target": "http://localhost:8080"
+    "target": "http://localhost:8889"
   },
   "engine": {
     "client_id": "<client id here>,
