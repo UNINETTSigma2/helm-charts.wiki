@@ -288,8 +288,27 @@ to specify which third-party resources a package supports. A third-party
 plugin can for instance be used to get information from a API and then insert
 the value into the templates.
 
-### Testing
-TODO: write how helm and tiller can be used to test a package.
+### Installing a package
+The helm client uses tiller to install a package, thus we first need a way of accessing tiller.
+One option is to run tiller locally in the following way
+```
+TILLER_NAMESPACE="<default namespace here>" tiller
+```
+If you have access to a Kubernetes cluster where tiller is running, you can also forward tiller's port to your local machine
+```
+kubectl port-forward <tiller-pod-name> 44134:44134 -n <tiller namespace>
+```
+which will forward port 44134 of the pod with name <tiller-pod-name> to your local port 44134.
+
+When tiller is available, you can install a package by running
+```
+HELM_HOST="<tiller-local-ip:tiller-local-port>" helm install <package name or directory> --namespace <installation namespace>
+```
+ex. 
+```
+HELM_HOST="127.0.0.1:44134" helm install . --namespace scratch
+```
+to install the package stored in the current directory in the `scratch` namespace.
 
 ### Debugging
 #### Checking packages for errors
