@@ -331,7 +331,7 @@ spec:
         resources:
 {{ toYaml .Values.resources | indent 10 }}
         ports:
-        - containerPort: 8080
+        - containerPort: 8889
 ```
 a new container called `auth-proxy` was added in the deployment specification above. This container will mount a Kubernetes secret containing a specification of how the proxy should be configured. The template used to create this secret is shown below
 ```yaml
@@ -465,7 +465,7 @@ name fields are limited to this (by the DNS naming spec).
 {{- define "oidcconfig" -}}
 {
   "proxy": {
-    "target": "http://localhost:8080"
+    "target": "http://localhost:8889"
   },
   "engine": {
     "client_id": "{{ .Values.appstore_generated_data.dataporten.id }}",
