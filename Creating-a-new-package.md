@@ -398,7 +398,7 @@ name fields are limited to this (by the DNS naming spec).
 Notice that the user would have to manually specify the client ID and secret.
 If the package is installed through the [appstore](https://github.com/uninett/appstore) it is however possible to fill these automatically using third-party resources, thus making the installation process somewhat more user-friendly.
 
-The `resources.yaml` file makes it possible to specify that a package follows a certain expectations on how values are passed to the package. We will use the dataporten third-party resource in order to register a new dataporten client when installing the package.
+The `resources.yaml` file makes it possible to specify that a package follows a certain expectations on how values are passed to the package. We will use the dataporten third-party resource in order to automatically register a new dataporten client when installing the package.
 Begin by specifying that the package will use the dataporten resource.
 
 ```yaml
