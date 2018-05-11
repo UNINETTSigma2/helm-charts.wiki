@@ -282,11 +282,226 @@ jupyter/
 ```
 these templates is sufficient to create a Jupyter notebook hosted at the value given to `ingress.host` in `values.yaml`. If you have Helm installed, you should now be able to install this package by following the instructions in the [installing a package](#installing-a-package) section.
 
-#### Specifying supported third-party resources (`resources.yaml`)
-To make it easier for third-parties to provide custom resources, it is possible
-to specify which third-party resources a package supports. A third-party
-plugin can for instance be used to get information from a API and then insert
-the value into the templates.
+Currently our application does not require login, so the next step is to ensure that only authorized users are allowed to access the application. We will use goidc-proxy to act as a reverse proxy for our application.
+
+First, we will modify `templates/jupyter-deploy.yaml` so that the proxy runs in the same pod as jupyter.
+```yaml
+# filename: template/jupyter-deploy.yaml
+
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: {{ template "fullname" . }}
+  labels:
+    app: {{ template "fullname" . }}
+    chart: "{{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}"
+    release: "{{ .Release.Name }}"
+    heritage: "{{ .Release.Service }}"
+spec:
+  replicas: 1
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include "oidcconfig" . | sha256sum }}
+      labels:
+        app: {{ template "fullname" . }}
+    spec:
+      volumes:
+        - name: oidcconfig
+          secret:
+            secretName: {{ template "fullname" . }}
+      containers:
+      - name: auth-proxy
+        image: quay.io/uninett/goidc-proxy:v1.1.2
+        imagePullPolicy: Always
+        env:
+          - name: DATAPORTEN_CLIENTID
+            valueFrom:
+              secretKeyRef:
+                name: {{ template "fullname" . }}
+                key: dataporten_client_id
+          - name: DATAPORTEN_CLIENTSECRET
+            valueFrom:
+              secretKeyRef:
+                name: {{ template "fullname" . }}
+                key: dataporten_client_secret
+        ports:
+          - containerPort: 8888
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8888
+          initialDelaySeconds: 30
+          timeoutSeconds: 30
+        volumeMounts:
+          - name: oidcconfig
+            mountPath: /conf
+        workingDir: /conf
+      - name: jupyter
+        image: {{ .Values.dockerImage }}
+        resources:
+{{ toYaml .Values.resources | indent 10 }}
+        ports:
+        - containerPort: 8080
+```
+a new container called `auth-proxy` was added in the deployment specification above. This container will mount a Kubernetes secret containing a specification of how the proxy should be configured. The template used to create this secret is shown below
+```yaml
+# filename: templates/jupyter-secret.yaml
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ template "fullname" . }}
+  labels:
+    app: {{ template "fullname" . }}
+    chart: "{{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}"
+    release: "{{ .Release.Name }}"
+    heritage: "{{ .Release.Service }}"
+type: Opaque
+data:
+  goidc.json: {{ include "oidcconfig" . | b64enc }}
+```
+
+The secret, among other things, includes a variable called `oidcconfig` from our `templates/_helpers.tpl` file.
+Our new `templates/_helpers.tpl` is reproduced below.
+
+```mustache
+{{/* filename: templates/_helpers.tpl */}}
+
+{{/*
+Create a default fully qualified app name.
+We truncate at 63 chars because some Kubernetes
+name fields are limited to this (by the DNS naming spec).
+*/}}
+{{- define "fullname" -}}
+{{- $name := default .Chart.Name -}}
+{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+
+{{- define "oidcconfig" -}}
+{
+  "proxy": {
+    "target": "http://localhost:8080"
+  },
+  "engine": {
+    "client_id": "<client id here>,
+    "client_secret": "<client secret here>",
+    "issuer_url": "https://auth.dataporten.no",
+    "redirect_url": "https://{{ .Values.ingress.host }}/oauth2/callback",
+    "scopes": "<scopes>",
+    "signkey": "{{ randAlphaNum 60 }}",
+    "groups_endpoint": "https://groups-api.dataporten.no/groups/me/groups",
+    "authorized_principals": "<authorized principals here>",
+  },
+  "server": {
+    "port": 8888,
+    "health_port": 1337,
+    "readtimeout": 10,
+    "writetimeout": 20,
+    "idletimeout": 120,
+    "ssl": false,
+    "secure_cookie": false
+  }
+}
+{{- end -}}
+```
+#### Improving user-friendliness (`resources.yaml`)
+Notice that the user would have to manually specify the client ID and secret.
+If the package is installed through the [appstore](https://github.com/uninett/appstore) it is however possible to fill these automatically using third-party resources, thus making the installation process somewhat more user-friendly.
+
+The `resources.yaml` file makes it possible to specify that a package follows a certain expectations on how values are passed to the package. We will use the dataporten third-party resource in order to register a new dataporten client when installing the package.
+Begin by specifying that the package will use the dataporten resource.
+
+```yaml
+# filename: resources.yaml
+
+dataporten:
+  Options:
+    ScopesRequested: # specify the required oauth scopes
+      - profile
+      - openid
+      - groups
+    RedirectURI: 
+       # specify the URL to redirect back to after log-in
+       # ingress.host will be used as the prefix.
+      - /oauth2/callback
+```
+
+After using a resource, the values that was generated by the resources are passed using the key 
+`appstore_generated_data` and the name of the resource as the subkey.
+Thus, values generated by the dataporten resource will be passed to `values.yaml` as
+`appstore_generated_data.dataporten`.
+Since we want to use these values in the previously created secret, we need to add them to `values.yaml`.
+
+Our new `values.yaml` will thus be
+```yaml
+# filename: values.yaml
+
+ingress:
+  host: "local-chart.example.com"
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    cpu: 300m
+    memory: 1Gi
+dockerImage: quay.io/uninett/jupyterlab:20180501-6469a2f
+
+appstore_generated_data:
+  dataporten:
+    scopes:
+      - "scope"
+    id: "0000-default-id"
+    client_secret: "0000-not-very-secret"
+    authorized_groups:
+      - ""
+```
+
+and then making sure that these values are inserted into the "oidcconfig"
+
+```mustache
+{{/* filename: templates/_helpers.tpl */}}
+
+{{/*
+Create a default fully qualified app name.
+We truncate at 63 chars because some Kubernetes
+name fields are limited to this (by the DNS naming spec).
+*/}}
+{{- define "fullname" -}}
+{{- $name := default .Chart.Name -}}
+{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+
+{{- define "oidcconfig" -}}
+{
+  "proxy": {
+    "target": "http://localhost:8080"
+  },
+  "engine": {
+    "client_id": "{{ .Values.appstore_generated_data.dataporten.id }}",
+    "client_secret": "{{ .Values.appstore_generated_data.dataporten.client_secret }}",
+    "issuer_url": "https://auth.dataporten.no",
+    "redirect_url": "https://{{ .Values.ingress.host }}/oauth2/callback",
+    "scopes": "{{- join "," .Values.appstore_generated_data.dataporten.scopes -}}",
+    "signkey": "{{ randAlphaNum 60 }}",
+    "groups_endpoint": "https://groups-api.dataporten.no/groups/me/groups",
+    "authorized_principals": "{{- join "," .Values.appstore_generated_data.dataporten.authorized_groups -}}", 
+  },
+  "server": {
+    "port": 8888,
+    "health_port": 1337,
+    "readtimeout": 10,
+    "writetimeout": 20,
+    "idletimeout": 120,
+    "ssl": false,
+    "secure_cookie": false
+  }
+}
+{{- end -}}
+```
+
+Thus, when using this package with the appstore, values under the `appstore_generated_data.dataporten` key will automatically be filled. When using helm manually, you will have to fill these (in `values.yaml`) on your own.
 
 ### Installing a package
 The helm client uses tiller to install a package, thus we first need a way of accessing tiller.
