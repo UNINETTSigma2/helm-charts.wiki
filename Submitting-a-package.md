@@ -1,2 +1,2 @@
 ## Submitting a package
-In order to submit your package, create a new pull request which adds the package. Ensure that the package is valid before doing so.
+In order to submit your package, create a new pull request which adds the package. Ensure that the package is valid before doing so. When submitting a package, make sure to first add the package to the `testing` repo. When it is found to be stable enough, it will be moved to the `stable` repo.
