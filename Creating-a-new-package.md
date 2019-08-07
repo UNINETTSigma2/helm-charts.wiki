@@ -517,7 +517,7 @@ HELM_HOST="127.0.0.1:44134" helm install . --namespace scratch
 ```
 to install the package stored in the current directory in the `scratch` namespace.
 
-### Debugging
+### Debugging and testing
 #### Checking packages for errors
 In order to see whether the packages is valid, you can use
 ```
@@ -587,4 +587,4 @@ appstore_generated_data:
 
 You can use these files by using the `-f` flag when installing or rendering templates.
 
-Ex. `helm install jupyter -f ui-values.yaml,api-values.yaml` will attempt to install Jupyter using the combined values from the charts default `values.yaml` file, as well as `ui-values.yaml` and `api-values.yaml`.
+Thus, you will be able to perform a test installation by running`helm install jupyter -f ui-values.yaml,api-values.yaml`, which will attempt to install Jupyter using the combined values from the charts default `values.yaml` file, as well as `ui-values.yaml` and `api-values.yaml`.
