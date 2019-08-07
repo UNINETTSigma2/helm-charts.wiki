@@ -586,4 +586,5 @@ appstore_generated_data:
 ```
 
 You can use these files by using the `-f` flag when installing or rendering templates.
+
 Ex. `helm install jupyter -f ui-values.yaml,api-values.yaml` will attempt to install Jupyter using the combined values from the charts default `values.yaml` file, as well as `ui-values.yaml` and `api-values.yaml`.
