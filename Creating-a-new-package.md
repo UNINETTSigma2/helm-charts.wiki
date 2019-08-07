@@ -378,7 +378,7 @@ name fields are limited to this (by the DNS naming spec).
     "target": "http://localhost:8889"
   },
   "engine": {
-    "client_id": "<client id here>,
+    "client_id": "<client id here>",
     "client_secret": "<client secret here>",
     "issuer_url": "https://auth.dataporten.no",
     "redirect_url": "https://{{ .Values.ingress.host }}/oauth2/callback",
