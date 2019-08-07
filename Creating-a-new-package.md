@@ -14,6 +14,9 @@ to the outside world, which ports it should use etc.).
 Technically packages uses an extension of the [Helm chart](https://github.com/kubernetes/helm/blob/master/docs/charts.md) packaging format,
 which provides a generic way of describing Kubernetes objects.
 
+When installing a package through the appstore, some additional values are automatically filled in.
+The section [Mocking values provide by the appstore UI and API](https://github.com/Uninett/helm-charts/wiki/Creating-a-new-package#mocking-values-provide-by-the-appstore-ui-and-api) shows which values are provided by the UI and API.
+
 ### TL;DR
 [github.com/paalka/helm-skel](https://github.com/paalka/helm-skel) provides a basic skeleton for creating new packages, and it should be possible to quickly create a new package by solving the TODO's in the previously referenced repository. It is also recommended to read some of the charts in [github.com/uninett/helm-charts](https://github.com/UNINETT/helm-charts/), as they show how the charts should be structured.
 
