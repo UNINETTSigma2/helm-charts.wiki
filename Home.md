@@ -1,1 +1,1 @@
-To learn how to create (or debug a package) visit [Creating a new package](https://github.com/Uninett/helm-charts/wiki/Creating-a-new-package). 
+To learn how to create (or debug a package) visit [creating a new package](https://github.com/Uninett/helm-charts/wiki/Creating-a-new-package). 
