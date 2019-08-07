@@ -540,7 +540,7 @@ which will output all the generated files to stdout.
 
 #### Mocking values provide by the appstore UI and API
 The following YAML file can be used to mock values provided by the appstore UI
-```
+```yaml
 # filename: ui-values.yaml
 
 resources:
@@ -570,7 +570,7 @@ userInfoURL: "https://auth.dataporten.no/openid/userinfo"
 ```
 
 and the following file can be used to mock values provided by the appstore API
-```
+```yaml
 # filename: api-values.yaml
 # Note that you have to fill the Dataporten values on your own
 
