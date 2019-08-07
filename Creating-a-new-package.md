@@ -534,3 +534,56 @@ In order to see what the Kubernetes objects will look like after having been pas
 helm template <chart directory>
 ```
 which will output all the generated files to stdout.
+
+#### Mocking values provide by the appstore UI and API
+The following YAML file can be used to mock values provided by the appstore UI
+```
+# filename: ui-values.yaml
+
+resources:
+  requests:
+    cpu: 1
+    memory: 1G
+    gpu: 0
+  limits:
+    cpu: 2
+    memory: 1G
+    gpu: 0
+persistentStorage:
+  - existingClaim: ""
+    existingClaimName: ""
+    subPath: ""
+
+uid: 999
+gid: 999
+supplementalGroups:
+  - name: "foo"
+    gid: "999"
+username: foo
+authGroupProviders:
+  - url: "https://groups-api.dataporten.no/groups/me/groups"
+    scope: groups
+userInfoURL: "https://auth.dataporten.no/openid/userinfo"
+```
+
+and the following file can be used to mock values provided by the appstore API
+```
+# filename: api-values.yaml
+# Note that you have to fill the Dataporten values on your own
+
+appstore_generated_data:
+  appstore_meta_data:
+    contact_email: "foo.example@uninett.no"
+  dataporten:
+    scopes:
+      - "required-scope"
+      - "profile"
+    id: "your-dataporten-client-id-here"
+    owner: "dataporten-user-id-here"
+    client_secret: "your-dataporten-client-secret-here"
+    authorized_groups:
+      - ""
+```
+
+You can use these files by using the `-f` flag when installing or rendering templates.
+Ex. `helm install jupyter -f ui-values.yaml,api-values.yaml` will attempt to install Jupyter using the combined values from the charts default `values.yaml` file, as well as `ui-values.yaml` and `api-values.yaml`.
